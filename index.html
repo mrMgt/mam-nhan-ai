@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mầm Nhân Ái — Thư viện Văn học Dân gian Giáo dục Đạo đức Trẻ em</title>
+  <meta name="description" content="Thư viện số hóa 145 tác phẩm ca dao, tục ngữ, thơ ca, truyện ngụ ngôn và phép tắc người con (Đệ Tử Quy) giáo dục đạo đức Nhân - Nghĩa - Lễ - Trí - Tín cho trẻ em từ 4 đến 10 tuổi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="mode-kid">
+  <!-- Thanh điều hướng đầu trang -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="#" class="brand" id="brandHomeBtn" aria-label="Trang chủ Mầm Nhân Ái">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+            <circle cx="20" cy="20" r="19" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+            <path d="M20 31V18" stroke="#15803D" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M20 20C14 20 11 15.5 12.5 11.5C17 11.5 20 15 20 20Z" fill="#22C55E" stroke="#15803D" stroke-width="1.5"/>
+            <path d="M20 18C26 18 29 13.5 27.5 9.5C23 9.5 20 13 20 18Z" fill="#4ADE80" stroke="#15803D" stroke-width="1.5"/>
+            <path d="M20 28.5C18.2 27 16.5 25.8 16.5 24.2C16.5 23.2 17.3 22.5 18.2 22.5C19 22.5 19.6 23 20 23.6C20.4 23 21 22.5 21.8 22.5C22.7 22.5 23.5 23.2 23.5 24.2C23.5 25.8 21.8 27 20 28.5Z" fill="#E05A47"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Mầm Nhân Ái</strong>
+          <small>Văn học dân gian cho trẻ 4–10 tuổi</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <button type="button" class="nav-tab active" data-view="library">
+          <span aria-hidden="true">📚</span> Thư viện <span class="badge-count" id="navTotalCount">145</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="quiz">
+          <span aria-hidden="true">🎯</span> Thử tài bé ngoan
+        </button>
+        <button type="button" class="nav-tab" data-view="guide">
+          <span aria-hidden="true">📂</span> Kho mở &amp; Hướng dẫn
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="role-switch" role="group" aria-label="Chọn chế độ hiển thị">
+          <button type="button" class="role-btn active" data-role="kid" title="Giao diện sinh động cho bé">
+            🌱 Bé khám phá
+          </button>
+          <button type="button" class="role-btn" data-role="parent" title="Hiển thị thêm gợi ý giảng dạy và xuất tài liệu">
+            👩‍🏫 Phụ huynh / GV
+          </button>
+        </div>
+        <button type="button" class="sound-toggle" id="soundToggleBtn" aria-pressed="true" title="Bật/tắt âm thanh khích lệ">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Khu vực chính -->
+  <main class="container main-content">
+    <!-- VIEW 1: THƯ VIỆN -->
+    <section id="view-library" class="view-section active no-print" aria-labelledby="library-heading">
+      <!-- Bảng Vườn Cây Nhân Ái & Hạt Mầm Hôm Nay -->
+      <div class="hero-grid">
+        <div class="garden-panel card-surface">
+          <div class="panel-header">
+            <div>
+              <h1 id="library-heading" class="hero-title">Vườn Cây Nhân Ái của Bé</h1>
+              <p class="hero-subtitle">Mỗi bài học là một giọt nắng giúp 5 cây phẩm chất <strong>Nhân - Nghĩa - Lễ - Trí - Tín</strong> lớn lên từng ngày.</p>
+            </div>
+            <div class="seed-counter" aria-live="polite">
+              <span class="seed-icon" aria-hidden="true">🌟</span>
+              <div>
+                <strong id="learnedTotalText">0 / 145</strong>
+                <small>bài đã gieo mầm</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="virtue-trees" id="virtueTreesContainer">
+            <!-- JS render 5 cây phẩm chất -->
+          </div>
+        </div>
+
+        <aside class="daily-seed-card card-surface" aria-label="Gợi ý bài học hôm nay">
+          <div class="daily-badge">☀️ Hạt mầm hôm nay</div>
+          <div id="dailySeedBody">
+            <!-- JS render bài gợi ý -->
+          </div>
+          <div class="daily-actions">
+            <button type="button" class="btn btn-primary" id="openDailyBtn">Đọc bài này</button>
+            <button type="button" class="btn btn-ghost" id="shuffleDailyBtn" title="Chọn ngẫu nhiên một bài khác">🎲 Gieo mầm khác</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Thanh lọc theo 5 phẩm chất -->
+      <div class="virtue-pills" id="virtueFilterBar" role="tablist" aria-label="Lọc theo 5 phẩm chất đạo đức">
+        <!-- JS render pills -->
+      </div>
+
+      <!-- Thanh tìm kiếm & lọc chi tiết -->
+      <div class="filter-toolbar card-surface">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Tìm câu ca dao, truyện ngụ ngôn, từ khóa (ví dụ: rùa và thỏ, bác hồ, lá lành)..."
+            aria-label="Tìm kiếm tác phẩm"
+          />
+          <button type="button" class="clear-search-btn" id="clearSearchBtn" hidden aria-label="Xóa tìm kiếm">✕</button>
+        </div>
+
+        <div class="filter-selects">
+          <select id="categoryFilter" aria-label="Lọc theo thể loại">
+            <option value="all">Tất cả thể loại (145)</option>
+            <option value="ca-dao">Ca dao &amp; Tục ngữ (80)</option>
+            <option value="ngu-ngon">Truyện ngụ ngôn (20)</option>
+            <option value="tho-bac-ho">Thơ &amp; Thư Bác Hồ (15)</option>
+            <option value="tho-dan-gian">Thơ ca dân gian (15)</option>
+            <option value="phep-tac">Phép tắc người con — Đệ Tử Quy (15)</option>
+          </select>
+
+          <select id="ageFilter" aria-label="Lọc theo độ tuổi">
+            <option value="all">Mọi độ tuổi (4–10 tuổi)</option>
+            <option value="4-6">Mầm non (4–6 tuổi)</option>
+            <option value="7-10">Tiểu học (7–10 tuổi)</option>
+          </select>
+
+          <select id="statusFilter" aria-label="Lọc theo trạng thái học">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="unlearned">Chưa học</option>
+            <option value="learned">Đã học / Đã thuộc</option>
+            <option value="favorite">Yêu thích ★</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Thông tin kết quả lọc -->
+      <div class="results-bar">
+        <p id="resultsSummary" aria-live="polite">Đang hiển thị <strong>145</strong> tác phẩm</p>
+        <div class="results-actions">
+          <button type="button" class="btn btn-sm btn-ghost" id="resetFiltersBtn" hidden>Đặt lại bộ lọc</button>
+        </div>
+      </div>
+
+      <!-- Lưới thẻ tác phẩm -->
+      <div class="works-grid" id="worksGrid">
+        <!-- JS render cards -->
+      </div>
+
+      <div class="empty-state card-surface" id="emptyState" hidden>
+        <div class="empty-emoji" aria-hidden="true">🍂</div>
+        <h3>Chưa tìm thấy tác phẩm phù hợp</h3>
+        <p>Bé hoặc bố mẹ thử đổi từ khóa tìm kiếm hoặc chọn lại chủ đề khác nhé!</p>
+        <button type="button" class="btn btn-primary" id="emptyResetBtn">Xem tất cả 145 tác phẩm</button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: THỬ TÀI BÉ NGOAN (QUIZ) -->
+    <section id="view-quiz" class="view-section no-print" hidden aria-labelledby="quiz-heading">
+      <div class="quiz-container card-surface">
+        <div class="quiz-header">
+          <div>
+            <span class="pill-tag">🎮 Trò chơi ôn tập</span>
+            <h2 id="quiz-heading">Thử Tài Bé Ngoan</h2>
+            <p>Cùng bé trả lời các câu hỏi ca dao và tình huống ứng xử hàng ngày để nhận thêm sao lấp lánh!</p>
+          </div>
+          <div class="quiz-controls">
+            <select id="quizVirtueSelect" aria-label="Chọn chủ đề câu hỏi">
+              <option value="all">Tổng hợp 5 phẩm chất (30 câu)</option>
+              <option value="nhan">Chủ đề Nhân (6 câu)</option>
+              <option value="nghia">Chủ đề Nghĩa (6 câu)</option>
+              <option value="le">Chủ đề Lễ (6 câu)</option>
+              <option value="tri">Chủ đề Trí (6 câu)</option>
+              <option value="tin">Chủ đề Tín (6 câu)</option>
+            </select>
+            <button type="button" class="btn btn-primary" id="restartQuizBtn">🔄 Chơi lượt mới</button>
+          </div>
+        </div>
+
+        <div id="quizStage">
+          <!-- JS render câu hỏi / kết quả -->
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: KHO MỞ GITHUB & HƯỚNG DẪN -->
+    <section id="view-guide" class="view-section no-print" hidden aria-labelledby="guide-heading">
+      <div class="guide-layout">
+        <article class="card-surface guide-card">
+          <span class="pill-tag">📘 Hồ sơ dự án</span>
+          <h2 id="guide-heading">Dự án "Mầm Nhân Ái" — Kho Văn học Dân gian Mở</h2>
+          <p>
+            Xây dựng theo <strong>Kế hoạch Dự án Mầm Nhân Ái</strong>, kho tư liệu tập hợp <strong>145 tác phẩm</strong>
+            (80 câu ca dao tục ngữ, 20 truyện ngụ ngôn, 15 bài thơ &amp; thư Bác Hồ, 15 bài thơ ca dân gian và <strong>15 bài học Phép tắc người con — Đệ Tử Quy</strong>)
+            được phân loại theo 5 nhóm phẩm chất đạo đức cốt lõi <strong>Nhân - Nghĩa - Lễ - Trí - Tín</strong> dành cho trẻ từ <strong>4 đến 10 tuổi</strong>.
+          </p>
+
+          <h3>🛡️ Nguyên tắc biên tập an toàn cho trẻ nhỏ</h3>
+          <ul class="clean-list">
+            <li><strong>Ngôn ngữ dễ hiểu:</strong> Mọi từ cổ, từ Hán-Việt (như <em>nhiễu điều, Thái Sơn, bất tín, tương tri...</em>) đều có phần <strong>Chú thích từ khó</strong> giải nghĩa trực quan.</li>
+            <li><strong>Sàng lọc tích cực:</strong> Loại bỏ yếu tố bạo lực nặng nề hoặc tư tưởng áp đặt; chuyển hóa thành bài học yêu thương, dũng cảm, chân thật.</li>
+            <li><strong>Gắn với đời sống hiện đại:</strong> Mỗi bài đều đi kèm <em>Ví dụ thực tế</em> và <em>Gợi ý trò chuyện</em> cho phụ huynh, thầy cô.</li>
+          </ul>
+
+          <h3>🗺️ Lộ trình 4 giai đoạn</h3>
+          <div class="roadmap-grid">
+            <div class="roadmap-item done">
+              <strong>Giai đoạn 1: Thu thập &amp; Sàng lọc</strong>
+              <p>Tuyển chọn 145 tác phẩm sạch, tích cực từ kho ca dao, ngụ ngôn, thơ Bác Hồ và Đệ Tử Quy.</p>
+            </div>
+            <div class="roadmap-item done">
+              <strong>Giai đoạn 2: Biên tập &amp; Chú giải</strong>
+              <p>Chuẩn hóa cấu trúc: Tác phẩm → Chú thích từ khó → Ý nghĩa → Bài học → Ví dụ.</p>
+            </div>
+            <div class="roadmap-item done">
+              <strong>Giai đoạn 3: Hệ thống hóa &amp; Đóng gói</strong>
+              <p>Phân loại vào 5 thư mục Markdown và giao diện Web HTML tương tác trực quan.</p>
+            </div>
+            <div class="roadmap-item active">
+              <strong>Giai đoạn 4: Phát hành &amp; Lan tỏa</strong>
+              <p>Chia sẻ mở theo giấy phép <code>CC BY-NC-SA 4.0</code> cho phụ huynh &amp; giáo viên.</p>
+            </div>
+          </div>
+        </article>
+
+        <aside class="card-surface guide-card">
+          <h3>📂 Cấu trúc Kho lưu trữ GitHub</h3>
+          <pre class="repo-tree"><code>mam-nhan-ai/
+├── index.html
+├── README.md
+├── CONTRIBUTING.md
+├── LICENSE (CC BY-NC-SA 4.0)
+├── data/
+│   ├── works.js        # 145 tác phẩm đã chú giải
+│   └── quizzes.js      # 30 câu hỏi ôn tập
+└── kho-tai-lieu/
+    ├── 00_nghien-cuu-de-tu-quy-phep-tac-nguoi-con.md
+    ├── 01_nhan_yeu_thuong/  (30 bài .md)
+    ├── 02_nghia_biet_on/    (28 bài .md)
+    ├── 03_le_le_phep/       (29 bài .md)
+    ├── 04_tri_ham_hoc/      (31 bài .md)
+    └── 05_tin_that_tha/     (27 bài .md)</code></pre>
+
+          <h3>🤝 Đóng góp &amp; Sao lưu tiến độ</h3>
+          <p>Phụ huynh hoặc giáo viên có thể tải mẫu Markdown chuẩn để đóng góp bài sưu tầm mới, hoặc đặt lại tiến độ học trên thiết bị này.</p>
+          <div class="guide-actions">
+            <button type="button" class="btn btn-primary" id="downloadTemplateBtn">⬇️ Tải mẫu đóng góp (.md)</button>
+            <button type="button" class="btn btn-ghost" id="resetProgressBtn">🗑️ Đặt lại tiến độ học</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL ĐỌC CHI TIẾT TÁC PHẨM (Cũng dùng cho bản In phiếu học tập) -->
+  <div class="modal-backdrop" id="readerModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog card-surface">
+      <div class="modal-topbar no-print">
+        <div class="modal-badges" id="modalBadges"></div>
+        <button type="button" class="close-modal-btn" id="closeModalBtn" aria-label="Đóng cửa sổ">✕</button>
+      </div>
+
+      <div class="modal-scroll" id="printableSheet">
+        <div class="print-only print-header">
+          <strong>MẦM NHÂN ÁI — PHIẾU HỌC TẬP ĐẠO ĐỨC CHO BÉ</strong>
+          <span id="printMeta"></span>
+        </div>
+
+        <h2 id="modalTitle" class="modal-title"></h2>
+        <p id="modalSource" class="modal-source"></p>
+
+        <div class="work-stage">
+          <div class="work-stage-actions no-print">
+            <button type="button" class="btn btn-speak" id="speakBtn">
+              <span aria-hidden="true">🔊</span> <span id="speakBtnLabel">Nghe đọc bài</span>
+            </button>
+            <button type="button" class="btn btn-fav" id="favoriteBtn" aria-pressed="false">
+              ☆ Yêu thích
+            </button>
+          </div>
+          <div id="modalWorkContent" class="work-content"></div>
+        </div>
+
+        <div class="detail-grid">
+          <section class="detail-box glossary-box">
+            <h3>🔎 Chú thích từ khó cho bé</h3>
+            <div id="modalGlossary"></div>
+          </section>
+
+          <section class="detail-box lesson-box">
+            <h3>💡 Ý nghĩa &amp; Bài học rút ra</h3>
+            <p id="modalMeaning" class="meaning-text"></p>
+            <div class="lesson-highlight">
+              <strong>Bài học cho bé:</strong>
+              <span id="modalLesson"></span>
+            </div>
+          </section>
+        </div>
+
+        <section class="detail-box example-box">
+          <h3>🌱 Ví dụ thực tế gần gũi</h3>
+          <p id="modalExample"></p>
+        </section>
+
+        <section class="detail-box parent-box" id="modalParentSection">
+          <h3>👨‍👩‍👧‍👦 Góc Phụ huynh &amp; Giáo viên</h3>
+          <p id="modalParentTip"></p>
+        </section>
+
+        <div class="print-only print-practice">
+          <strong>✏️ Góc thực hành của bé:</strong>
+          <p>Hôm nay con đã làm được việc tốt nào giống bài học trên? Hãy kể hoặc vẽ lại nhé!</p>
+          <div class="drawing-box"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer no-print">
+        <div class="modal-nav-group">
+          <button type="button" class="btn btn-ghost" id="prevWorkBtn">← Bài trước</button>
+          <button type="button" class="btn btn-ghost" id="nextWorkBtn">Bài sau →</button>
+        </div>
+
+        <div class="modal-action-group">
+          <button type="button" class="btn btn-ghost" id="copyMdBtn" title="Sao chép định dạng Markdown">📋 Copy .md</button>
+          <button type="button" class="btn btn-ghost" id="downloadMdBtn" title="Tải về file Markdown">⬇️ Tải .md</button>
+          <button type="button" class="btn btn-ghost" id="printWorkBtn" title="In phiếu học tập cho bé">🖨️ In phiếu</button>
+          <button type="button" class="btn btn-learned" id="toggleLearnedBtn">🌱 Đánh dấu đã học</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo nhẹ -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <p>🌱 <strong>Mầm Nhân Ái</strong> — Thư viện Văn học Dân gian Giáo dục Đạo đức Trẻ em (4–10 tuổi)</p>
+      <p>Tài liệu mở theo giấy phép <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></p>
+    </div>
+  </footer>
+
+  <script src="data/works.js"></script>
+  <script src="data/quizzes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
